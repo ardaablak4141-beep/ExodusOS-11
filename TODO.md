@@ -177,4 +177,4 @@ RAM/CPU: telemetri/CEIP/deneyim zamanlanmış görevleri kapat (203 aktif görev
 - VM testleri: otomatik kurulum 1.0→1.1 (Toolbox + C:\Windows altındaki dosyalar + Windhawk + ayar betiği) ✓; bildirim → Güncelleme
   sayfası ✓; elle "Şimdi güncelle" (Toolbox kapanıp yeniden açılıyor) ✓; bozuk sürümde Toolbox ve sistem dosyaları geri alınıyor ✓;
   sahte imza ✓ ve bozuk paket ✓ reddediliyor.
-- [ ] Yeni ISO (kanal içinde) derlenip `base` etiketi atılacak; USB yeniden yazılacak.
+- [x] Yeni ISO (kanal içinde) derlendi (7 Ara 21:01), `base` etiketi 8d9239f; temiz kurulum 57/57, gerçek GitHub denetimi çalışıyor; Ventoy USB yazıldı ve doğrulandı.
