@@ -1,0 +1,26 @@
+# Windows ve ExodusOS ISO'ları asla yüklenmez
+*.iso
+*.wim
+*.esd
+# sanal makineler, derleme klasörü, günlükler
+vm/
+work/
+logs/
+*.log
+# üçüncü taraf, 100 MB'tan büyük: derlemeden önce tools/fetch-windhawk.sh ile indirilir
+payload/windhawk/windhawk_setup_offline.exe
+# yüksek çözünürlüklü kaynak görseller (273 MB); derleme branding/ içindeki son hâlleri kullanır
+branding/source/hd/
+__pycache__/
+# Windows logosu içeren görseller (Microsoft'un markası): yalnızca bu bilgisayarda kalır
+branding/source/winlogo.png
+branding/source/winlogo-src.webp
+branding/source/wallpaper.png
+branding/source/lockscreen.png
+branding/wallpaper.jpg
+branding/lockscreen.jpg
+branding/wallpapers/exodus.jpg
+branding/preview.png
+branding/brand-sheet.png
+toolbox/assets/*winlogo*
+toolbox/assets/thumbs/exodus.jpg

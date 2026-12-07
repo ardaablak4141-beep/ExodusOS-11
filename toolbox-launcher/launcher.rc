@@ -1,0 +1,25 @@
+#pragma code_page(65001)
+1 ICON "../toolbox/assets/exodus.ico"
+1 24 "launcher.manifest"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "041F04B0"
+    BEGIN
+      VALUE "CompanyName", "ExodusOS"
+      VALUE "FileDescription", "ExodusOS Toolbox"
+      VALUE "ProductName", "ExodusOS Toolbox"
+      VALUE "FileVersion", "1.0"
+      VALUE "ProductVersion", "1.0"
+      VALUE "OriginalFilename", "ExodusToolbox.exe"
+      VALUE "LegalCopyright", "ExodusOS"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x041F, 1200
+  END
+END

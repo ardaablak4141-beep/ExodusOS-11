@@ -1,0 +1,329 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ExodusOS Toolbox" Width="1180" Height="780" MinWidth="980" MinHeight="620"
+        WindowStartupLocation="CenterScreen" Background="#07050E"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" Foreground="#F0F0F0"
+        TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
+  <Window.Resources>
+    <!-- ExodusOS paleti (branding/tokens.json) -->
+    <SolidColorBrush x:Key="Void"    Color="#07050E"/>
+    <SolidColorBrush x:Key="Surface" Color="#0E0C16"/>
+    <SolidColorBrush x:Key="Raised"  Color="#1E1A2C"/>
+    <SolidColorBrush x:Key="Hover"   Color="#2A2540"/>
+    <SolidColorBrush x:Key="Line"    Color="#3C3850"/>
+    <SolidColorBrush x:Key="Violet"  Color="#8A02F9"/>
+    <SolidColorBrush x:Key="Indigo"  Color="#4D00DD"/>
+    <SolidColorBrush x:Key="Magenta" Color="#C828FF"/>
+    <SolidColorBrush x:Key="Silver"  Color="#F0F0F0"/>
+    <SolidColorBrush x:Key="Steel"   Color="#C4C3C6"/>
+    <SolidColorBrush x:Key="Muted"   Color="#8E8A9E"/>
+    <LinearGradientBrush x:Key="Accent" StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Color="#4D00DD" Offset="0"/>
+      <GradientStop Color="#8A02F9" Offset="0.6"/>
+      <GradientStop Color="#C828FF" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- Kenar menü düğmesi -->
+    <Style x:Key="Nav" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Steel}"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Margin" Value="0,2"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Bd" CornerRadius="8" Padding="14,10" Background="Transparent">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="30"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border x:Name="Bar" Width="3" Height="18" CornerRadius="2" HorizontalAlignment="Left"
+                        Margin="-14,0,0,0" Background="{StaticResource Magenta}" Visibility="Hidden"/>
+                <TextBlock Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                           FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center"/>
+                <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{StaticResource Raised}"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{StaticResource Raised}"/>
+                <Setter TargetName="Bar" Property="Visibility" Value="Visible"/>
+                <Setter Property="Foreground" Value="{StaticResource Silver}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Birincil düğme -->
+    <Style x:Key="Primary" TargetType="Button">
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="18,8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" CornerRadius="8" Background="{StaticResource Accent}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.88"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.7"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.35"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- İkincil düğme -->
+    <Style x:Key="Secondary" TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource Silver}"/>
+      <Setter Property="Padding" Value="16,7"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" CornerRadius="8" Background="{StaticResource Raised}" BorderBrush="{StaticResource Line}"
+                    BorderThickness="1" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{StaticResource Hover}"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Violet}"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.35"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Aç/kapa anahtarı -->
+    <Style x:Key="Switch" TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock x:Name="Lbl" Text="Kapalı" Foreground="{StaticResource Muted}" Width="44" VerticalAlignment="Center"
+                         TextAlignment="Right" Margin="0,0,10,0" FontSize="13"/>
+              <Border x:Name="Track" Width="44" Height="22" CornerRadius="11" Background="Transparent"
+                      BorderBrush="{StaticResource Steel}" BorderThickness="1.5">
+                <Ellipse x:Name="Knob" Width="12" Height="12" Fill="{StaticResource Steel}"
+                         HorizontalAlignment="Left" Margin="4,0,0,0"/>
+              </Border>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Track" Property="Background" Value="{StaticResource Violet}"/>
+                <Setter TargetName="Track" Property="BorderBrush" Value="{StaticResource Violet}"/>
+                <Setter TargetName="Knob" Property="Fill" Value="White"/>
+                <Setter TargetName="Knob" Property="Width" Value="14"/>
+                <Setter TargetName="Knob" Property="Height" Value="14"/>
+                <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+                <Setter TargetName="Knob" Property="Margin" Value="0,0,3,0"/>
+                <Setter TargetName="Lbl" Property="Text" Value="Açık"/>
+                <Setter TargetName="Lbl" Property="Foreground" Value="{StaticResource Silver}"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Bölümlü seçim (Otomatik / Elle / Kapalı) -->
+    <Style x:Key="Segment" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Steel}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Bd" CornerRadius="6" Padding="14,6" Margin="2" Background="Transparent">
+              <ContentPresenter HorizontalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{StaticResource Hover}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{StaticResource Violet}"/>
+                <Setter Property="Foreground" Value="White"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Uygulama seçim çipi -->
+    <Style x:Key="Chip" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{StaticResource Silver}"/>
+      <Setter Property="Margin" Value="0,0,8,8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Border x:Name="Bd" CornerRadius="8" Padding="12,8" MinWidth="170" Background="{StaticResource Raised}"
+                    BorderBrush="{StaticResource Line}" BorderThickness="1">
+              <StackPanel Orientation="Horizontal">
+                <Border x:Name="Box" Width="16" Height="16" CornerRadius="4" BorderBrush="{StaticResource Steel}"
+                        BorderThickness="1.5" Margin="0,0,10,0" VerticalAlignment="Center">
+                  <TextBlock x:Name="Tick" Text="&#xE73E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                             FontSize="10" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
+                </Border>
+                <ContentPresenter VerticalAlignment="Center"/>
+              </StackPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Violet}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Box" Property="Background" Value="{StaticResource Violet}"/>
+                <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Violet}"/>
+                <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Violet}"/>
+                <Setter TargetName="Bd" Property="Background" Value="#241A3D"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Arama kutusu -->
+    <Style x:Key="Search" TargetType="TextBox">
+      <Setter Property="Foreground" Value="{StaticResource Silver}"/>
+      <Setter Property="CaretBrush" Value="{StaticResource Magenta}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="Bd" CornerRadius="8" Background="{StaticResource Raised}" BorderBrush="{StaticResource Line}"
+                    BorderThickness="1" Padding="12,7">
+              <Grid>
+                <TextBlock x:Name="Ph" Text="Uygulama ara..." Foreground="{StaticResource Muted}" Visibility="Hidden"/>
+                <ScrollViewer x:Name="PART_ContentHost"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="Text" Value=""><Setter TargetName="Ph" Property="Visibility" Value="Visible"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Violet}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- İnce kaydırma çubuğu -->
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="8"/>
+      <Setter Property="MinWidth" Value="8"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Track x:Name="PART_Track" IsDirectionReversed="True">
+              <Track.Thumb>
+                <Thumb>
+                  <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb">
+                      <Border CornerRadius="4" Background="{StaticResource Line}" Margin="1,0"/>
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="250"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- ================= Kenar menü ================= -->
+    <Border Background="{StaticResource Surface}" BorderBrush="{StaticResource Raised}" BorderThickness="0,0,1,0">
+      <DockPanel Margin="16,20,16,16">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,0,0,26">
+          <Image x:Name="Logo" Width="46" Height="32" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+            <TextBlock FontSize="17" FontWeight="Bold">
+              <Run Text="Exodus"/><Run Text="OS" Foreground="{StaticResource Magenta}"/>
+            </TextBlock>
+            <TextBlock Text="TOOLBOX" FontSize="10" Foreground="{StaticResource Muted}" FontWeight="SemiBold"/>
+          </StackPanel>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom">
+          <Border Background="{StaticResource Raised}" CornerRadius="8" Padding="12,10">
+            <StackPanel>
+              <TextBlock x:Name="SideMode" Text="ExodusOS 11" FontWeight="SemiBold" FontSize="13"/>
+              <TextBlock x:Name="SideBuild" Text="" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,2,0,0"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <StackPanel x:Name="NavPanel">
+          <RadioButton x:Name="NavHome"   Style="{StaticResource Nav}" Tag="&#xE80F;" Content="Ana sayfa" IsChecked="True"/>
+          <RadioButton x:Name="NavApps"   Style="{StaticResource Nav}" Tag="&#xE719;" Content="Uygulamalar"/>
+          <RadioButton x:Name="NavComp"   Style="{StaticResource Nav}" Tag="&#xE74C;" Content="Bileşenler"/>
+          <RadioButton x:Name="NavTweaks" Style="{StaticResource Nav}" Tag="&#xE9E9;" Content="Ayarlar"/>
+          <RadioButton x:Name="NavLook"   Style="{StaticResource Nav}" Tag="&#xE771;" Content="Görünüm"/>
+          <RadioButton x:Name="NavMaint"  Style="{StaticResource Nav}" Tag="&#xE90F;" Content="Bakım"/>
+          <RadioButton x:Name="NavAbout"  Style="{StaticResource Nav}" Tag="&#xE946;" Content="Hakkında"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- ================= İçerik ================= -->
+    <Grid Grid.Column="1">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
+      <StackPanel Margin="36,26,36,8">
+        <TextBlock x:Name="PageTitle" Text="Ana sayfa" FontSize="28" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI"/>
+        <TextBlock x:Name="PageSub" Text="" Foreground="{StaticResource Muted}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+
+      <ScrollViewer x:Name="Scroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="36,8,28,24">
+        <StackPanel x:Name="PageHost"/>
+      </ScrollViewer>
+
+      <!-- Durum çubuğu + günlük -->
+      <Border Grid.Row="2" Background="{StaticResource Surface}" BorderBrush="{StaticResource Raised}" BorderThickness="0,1,0,0">
+        <StackPanel>
+          <Grid Margin="20,8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <ProgressBar x:Name="Busy" Width="90" Height="4" IsIndeterminate="True" Visibility="Collapsed"
+                         Foreground="{StaticResource Magenta}" Background="{StaticResource Raised}" BorderThickness="0"
+                         Margin="0,0,12,0" VerticalAlignment="Center"/>
+            <TextBlock x:Name="Status" Grid.Column="1" Text="Hazır" Foreground="{StaticResource Steel}"
+                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            <Button x:Name="RebootBtn" Grid.Column="2" Style="{StaticResource Primary}" Content="Yeniden başlat"
+                    Padding="14,5" Margin="0,0,8,0" Visibility="Collapsed"/>
+            <Button x:Name="LogToggle" Grid.Column="3" Style="{StaticResource Secondary}" Content="Günlüğü göster" Padding="12,5"/>
+          </Grid>
+          <TextBox x:Name="Log" Height="150" Visibility="Collapsed" IsReadOnly="True" TextWrapping="Wrap"
+                   VerticalScrollBarVisibility="Auto" Background="{StaticResource Void}" Foreground="{StaticResource Steel}"
+                   BorderThickness="0" Padding="20,8" FontFamily="Cascadia Mono, Consolas" FontSize="12"/>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

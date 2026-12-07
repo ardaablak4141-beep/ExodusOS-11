@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1017.4px" height="892.32px" viewBox="0 0 1017.4 892.32">
+<defs>
+<filter id="filter-remove-color-and-invert-alpha" x="0%" y="0%" width="100%" height="100%">
+<feColorMatrix color-interpolation-filters="sRGB" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1 1"/>
+</filter>
+<filter id="filter-0" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-1" result="source" x="0" y="0" width="1220.88" height="1070.784"/>
+<feImage xlink:href="#compositing-group-2" result="destination" x="0" y="0" width="1220.88" height="1070.784"/>
+<feComposite in="source" in2="destination" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" color-interpolation-filters="sRGB"/>
+</filter>
+<filter id="filter-1" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-4" result="source" x="0" y="0" width="1479.056" height="1298.9408"/>
+<feImage xlink:href="#compositing-group-5" result="destination" x="0" y="0" width="1479.056" height="1298.9408"/>
+<feComposite in="source" in2="destination" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" color-interpolation-filters="sRGB"/>
+</filter>
+<filter id="filter-2" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-8" result="source" x="0" y="0" width="1220.88" height="1070.784"/>
+<feImage xlink:href="#compositing-group-7" result="destination" x="0" y="0" width="1220.88" height="1070.784"/>
+<feComposite in="source" in2="destination" operator="out" color-interpolation-filters="sRGB"/>
+</filter>
+<filter id="filter-3" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-9" result="source" x="0" y="0" width="1220.88" height="1070.784"/>
+<feImage xlink:href="#compositing-group-10" result="destination" x="0" y="0" width="1220.88" height="1070.784"/>
+<feComposite in="source" in2="destination" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" color-interpolation-filters="sRGB"/>
+</filter>
+<filter id="filter-4" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-13" result="source" x="0" y="0" width="1220.88" height="1070.784"/>
+<feImage xlink:href="#compositing-group-12" result="destination" x="0" y="0" width="1220.88" height="1070.784"/>
+<feComposite in="source" in2="destination" operator="out" color-interpolation-filters="sRGB"/>
+</filter>
+<filter id="filter-5" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-14" result="source" x="0" y="0" width="1220.88" height="1070.784"/>
+<feImage xlink:href="#compositing-group-15" result="destination" x="0" y="0" width="1220.88" height="1070.784"/>
+<feComposite in="source" in2="destination" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" color-interpolation-filters="sRGB"/>
+</filter>
+<filter id="filter-6" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-18" result="source" x="0" y="0" width="1220.88" height="1070.784"/>
+<feImage xlink:href="#compositing-group-17" result="destination" x="0" y="0" width="1220.88" height="1070.784"/>
+<feComposite in="source" in2="destination" operator="out" color-interpolation-filters="sRGB"/>
+</filter>
+<filter id="filter-7" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-19" result="source" x="0" y="0" width="1220.88" height="1070.784"/>
+<feImage xlink:href="#compositing-group-20" result="destination" x="0" y="0" width="1220.88" height="1070.784"/>
+<feComposite in="source" in2="destination" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" color-interpolation-filters="sRGB"/>
+</filter>
+<filter id="filter-8" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-23" result="source" x="0" y="0" width="1220.88" height="1070.784"/>
+<feImage xlink:href="#compositing-group-22" result="destination" x="0" y="0" width="1220.88" height="1070.784"/>
+<feComposite in="source" in2="destination" operator="out" color-interpolation-filters="sRGB"/>
+</filter>
+<filter id="filter-9" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-24" result="source" x="0" y="0" width="1220.88" height="1070.784"/>
+<feImage xlink:href="#compositing-group-25" result="destination" x="0" y="0" width="1220.88" height="1070.784"/>
+<feComposite in="source" in2="destination" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" color-interpolation-filters="sRGB"/>
+</filter>
+<filter id="filter-10" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-28" result="source" x="0" y="0" width="1220.88" height="1070.784"/>
+<feImage xlink:href="#compositing-group-27" result="destination" x="0" y="0" width="1220.88" height="1070.784"/>
+<feComposite in="source" in2="destination" operator="out" color-interpolation-filters="sRGB"/>
+</filter>
+<filter id="filter-11" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-29" result="source" x="0" y="0" width="1220.88" height="1070.784"/>
+<feImage xlink:href="#compositing-group-30" result="destination" x="0" y="0" width="1220.88" height="1070.784"/>
+<feComposite in="source" in2="destination" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" color-interpolation-filters="sRGB"/>
+</filter>
+<filter id="filter-12" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-33" result="source" x="0" y="0" width="1220.88" height="1070.784"/>
+<feImage xlink:href="#compositing-group-32" result="destination" x="0" y="0" width="1220.88" height="1070.784"/>
+<feComposite in="source" in2="destination" operator="out" color-interpolation-filters="sRGB"/>
+</filter>
+<filter id="filter-13" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-34" result="source" x="0" y="0" width="1220.88" height="1070.784"/>
+<feImage xlink:href="#compositing-group-35" result="destination" x="0" y="0" width="1220.88" height="1070.784"/>
+<feComposite in="source" in2="destination" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" color-interpolation-filters="sRGB"/>
+</filter>
+<filter id="filter-14" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-38" result="source" x="0" y="0" width="1220.88" height="1070.784"/>
+<feImage xlink:href="#compositing-group-37" result="destination" x="0" y="0" width="1220.88" height="1070.784"/>
+<feComposite in="source" in2="destination" operator="out" color-interpolation-filters="sRGB"/>
+</filter>
+<filter id="filter-15" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-39" result="source" x="0" y="0" width="1220.88" height="1070.784"/>
+<feImage xlink:href="#compositing-group-40" result="destination" x="0" y="0" width="1220.88" height="1070.784"/>
+<feComposite in="source" in2="destination" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" color-interpolation-filters="sRGB"/>
+</filter>
+<filter id="filter-16" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-43" result="source" x="0" y="0" width="1220.88" height="1070.784"/>
+<feImage xlink:href="#compositing-group-42" result="destination" x="0" y="0" width="1220.88" height="1070.784"/>
+<feComposite in="source" in2="destination" operator="out" color-interpolation-filters="sRGB"/>
+</filter>
+<filter id="filter-17" x="0%" y="0%" width="100%" height="100%">
+<feImage xlink:href="#compositing-group-44" result="source" x="0" y="0" width="1220.88" height="1070.784"/>
+<feImage xlink:href="#compositing-group-45" result="destination" x="0" y="0" width="1220.88" height="1070.784"/>
+<feComposite in="source" in2="destination" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" color-interpolation-filters="sRGB"/>
+</filter>
+<linearGradient id="linear-pattern-0" gradientUnits="userSpaceOnUse" x1="0" y1="108" x2="0" y2="566">
+<stop offset="0" stop-color="rgb(17%, 16%, 20%)" stop-opacity="1"/>
+<stop offset="1" stop-color="rgb(9.019608%, 9.019608%, 9.803922%)" stop-opacity="1"/>
+</linearGradient>
+<g id="compositing-group-0" transform="translate(101.74, 89.232)">
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="0"/>
+<path fill="none" stroke-width="20" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(100%, 100%, 100%)" stroke-opacity="1" stroke-miterlimit="10" d="M 39.999219 108 L 289.999219 108 L 734.260937 566 L 484.260938 566 Z M 39.999219 108 " transform="matrix(1, 0, 0, 1, 68.7, 20)"/>
+</g>
+<mask id="mask-0">
+<use xlink:href="#compositing-group-0"/>
+</mask>
+<mask id="mask-1">
+<use xlink:href="#compositing-group-0" filter="url(#filter-remove-color-and-invert-alpha)"/>
+</mask>
+<g id="compositing-group-1" mask="url(#mask-0)">
+<g transform="translate(101.74, 89.232)">
+</g>
+</g>
+<g id="compositing-group-2" mask="url(#mask-1)">
+<g transform="translate(101.74, 89.232)">
+<path fill-rule="nonzero" fill="url(#linear-pattern-0)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(29%, 27%, 36%)" stroke-opacity="1" stroke-miterlimit="10" d="M 499.999219 108 L 751.999219 108 L 204.999219 566 L -47.000781 566 Z M 499.999219 108 " transform="matrix(1, 0, 0, 1, 68.7, 20)"/>
+</g>
+</g>
+<linearGradient id="linear-pattern-1" gradientUnits="userSpaceOnUse" x1="100" y1="200" x2="700" y2="566" gradientTransform="matrix(1, 0, 0, 1, 68.7, 20)">
+<stop offset="0" stop-color="rgb(30.196078%, 0%, 86.666667%)" stop-opacity="1"/>
+<stop offset="1" stop-color="rgb(54.117647%, 0.784314%, 97.647059%)" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="linear-pattern-2" gradientUnits="userSpaceOnUse" x1="0" y1="560" x2="880" y2="20" gradientTransform="matrix(1, 0, 0, 1, 68.7, 20)">
+<stop offset="0" stop-color="rgb(30.196078%, 0%, 86.666667%)" stop-opacity="1"/>
+<stop offset="0.55" stop-color="rgb(54.117647%, 0.784314%, 97.647059%)" stop-opacity="1"/>
+<stop offset="1" stop-color="rgb(78.431373%, 15.686275%, 100%)" stop-opacity="1"/>
+</linearGradient>
+<g id="compositing-group-3" transform="translate(230.828, 203.3104)">
+<rect x="-230.828" y="-203.3104" width="1479.056" height="1298.9408" fill="rgb(0%, 0%, 0%)" fill-opacity="0"/>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 0 0 L 529 0 L 529 761 L 0 761 Z M 0 0 "/>
+</clipPath>
+<g clip-path="url(#clip-0)">
+<path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 510.699219 294 L -1434.039062 760.890625 C -1577.761719 162.253906 -1437.765625 -469.21875 -1054.515625 -951.027344 C -671.265625 -1432.839844 -87.472656 -1711.296875 528.152344 -1705.925781 Z M 510.699219 294 "/>
+</g>
+</g>
+<mask id="mask-2">
+<use xlink:href="#compositing-group-3"/>
+</mask>
+<mask id="mask-3">
+<use xlink:href="#compositing-group-3" filter="url(#filter-remove-color-and-invert-alpha)"/>
+</mask>
+<g id="compositing-group-4" mask="url(#mask-2)">
+<g transform="translate(230.828, 203.3104)">
+</g>
+</g>
+<g id="compositing-group-5" mask="url(#mask-3)">
+<g transform="translate(230.828, 203.3104)">
+<path fill-rule="evenodd" fill="url(#linear-pattern-2)" d="M 937.175781 52.710938 C 962.859375 98.109375 905.308594 186.050781 786.199219 283.402344 C 667.089844 380.757812 504.519531 472.734375 359.726562 524.691406 C 214.929688 576.648438 109.910156 580.6875 84.226562 535.289062 C 58.539062 489.890625 116.09375 401.949219 235.199219 304.597656 C 354.308594 207.242188 516.882812 115.265625 661.675781 63.308594 C 806.46875 11.351562 911.488281 7.3125 937.175781 52.710938 M 895.0625 68.484375 C 917.582031 108.285156 862.082031 188.238281 749.46875 278.222656 C 636.855469 368.207031 484.234375 454.554688 349.105469 504.738281 C 213.972656 554.921875 116.855469 561.316406 94.335938 521.515625 C 71.816406 481.714844 127.320312 401.761719 239.933594 311.777344 C 352.546875 221.792969 505.164062 135.445312 640.296875 85.261719 C 775.429688 35.078125 872.546875 28.683594 895.0625 68.484375 "/>
+</g>
+</g>
+<clipPath id="clip-1">
+<rect x="0" y="0" width="1018" height="893"/>
+</clipPath>
+<g id="source-5" clip-path="url(#clip-1)">
+<g filter="url(#filter-1)" transform="translate(-230.828, -203.3104)">
+<rect x="0" y="0" width="1479.056" height="1298.9408" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+</g>
+<g id="compositing-group-6" transform="translate(101.74, 89.232)">
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="0"/>
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+<mask id="mask-4">
+<use xlink:href="#compositing-group-6"/>
+</mask>
+<mask id="mask-5">
+<use xlink:href="#compositing-group-6" filter="url(#filter-remove-color-and-invert-alpha)"/>
+</mask>
+<mask id="mask-6">
+<g transform="translate(101.74, 89.232)">
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+</mask>
+<g id="compositing-group-7" mask="url(#mask-6)">
+<g transform="translate(101.74, 89.232)">
+<use xlink:href="#source-5" transform="matrix(1, 0, 0, 1, -7, 0)"/>
+</g>
+</g>
+<g id="compositing-group-8" transform="translate(101.74, 89.232)">
+<g filter="url(#filter-0)" transform="translate(-101.74, -89.232)">
+<rect x="0" y="0" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+<path fill-rule="nonzero" fill="rgb(94.117647%, 94.117647%, 94.117647%)" fill-opacity="1" d="M 108.699219 128 L 358.699219 128 L 729.238281 510 L 604.238281 510 L 291.898438 188 L 166.898438 188 Z M 108.699219 128 "/>
+<path fill-rule="nonzero" fill="url(#linear-pattern-1)" d="M 186.300781 208 L 303.300781 208 L 604 518 L 737 518 L 802.960938 586 L 552.960938 586 Z M 186.300781 208 "/>
+</g>
+<g id="compositing-group-9" filter="url(#filter-2)" mask="url(#mask-4)">
+<rect x="0" y="0" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+<g id="compositing-group-10" mask="url(#mask-5)">
+<use xlink:href="#compositing-group-8"/>
+</g>
+<g id="compositing-group-11" transform="translate(101.74, 89.232)">
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="0"/>
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+<mask id="mask-7">
+<use xlink:href="#compositing-group-11"/>
+</mask>
+<mask id="mask-8">
+<use xlink:href="#compositing-group-11" filter="url(#filter-remove-color-and-invert-alpha)"/>
+</mask>
+<mask id="mask-9">
+<g transform="translate(101.74, 89.232)">
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+</mask>
+<g id="compositing-group-12" mask="url(#mask-9)">
+<g transform="translate(101.74, 89.232)">
+<use xlink:href="#source-5" transform="matrix(1, 0, 0, 1, 7, 0)"/>
+</g>
+</g>
+<g id="compositing-group-13" transform="translate(101.74, 89.232)">
+<g filter="url(#filter-3)" transform="translate(-101.74, -89.232)">
+<rect x="0" y="0" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+</g>
+<g id="compositing-group-14" filter="url(#filter-4)" mask="url(#mask-7)">
+<rect x="0" y="0" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+<g id="compositing-group-15" mask="url(#mask-8)">
+<use xlink:href="#compositing-group-13"/>
+</g>
+<g id="compositing-group-16" transform="translate(101.74, 89.232)">
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="0"/>
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+<mask id="mask-10">
+<use xlink:href="#compositing-group-16"/>
+</mask>
+<mask id="mask-11">
+<use xlink:href="#compositing-group-16" filter="url(#filter-remove-color-and-invert-alpha)"/>
+</mask>
+<mask id="mask-12">
+<g transform="translate(101.74, 89.232)">
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+</mask>
+<g id="compositing-group-17" mask="url(#mask-12)">
+<g transform="translate(101.74, 89.232)">
+<use xlink:href="#source-5" transform="matrix(1, 0, 0, 1, 0, -7)"/>
+</g>
+</g>
+<g id="compositing-group-18" transform="translate(101.74, 89.232)">
+<g filter="url(#filter-5)" transform="translate(-101.74, -89.232)">
+<rect x="0" y="0" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+</g>
+<g id="compositing-group-19" filter="url(#filter-6)" mask="url(#mask-10)">
+<rect x="0" y="0" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+<g id="compositing-group-20" mask="url(#mask-11)">
+<use xlink:href="#compositing-group-18"/>
+</g>
+<g id="compositing-group-21" transform="translate(101.74, 89.232)">
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="0"/>
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+<mask id="mask-13">
+<use xlink:href="#compositing-group-21"/>
+</mask>
+<mask id="mask-14">
+<use xlink:href="#compositing-group-21" filter="url(#filter-remove-color-and-invert-alpha)"/>
+</mask>
+<mask id="mask-15">
+<g transform="translate(101.74, 89.232)">
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+</mask>
+<g id="compositing-group-22" mask="url(#mask-15)">
+<g transform="translate(101.74, 89.232)">
+<use xlink:href="#source-5" transform="matrix(1, 0, 0, 1, 0, 7)"/>
+</g>
+</g>
+<g id="compositing-group-23" transform="translate(101.74, 89.232)">
+<g filter="url(#filter-7)" transform="translate(-101.74, -89.232)">
+<rect x="0" y="0" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+</g>
+<g id="compositing-group-24" filter="url(#filter-8)" mask="url(#mask-13)">
+<rect x="0" y="0" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+<g id="compositing-group-25" mask="url(#mask-14)">
+<use xlink:href="#compositing-group-23"/>
+</g>
+<g id="compositing-group-26" transform="translate(101.74, 89.232)">
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="0"/>
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+<mask id="mask-16">
+<use xlink:href="#compositing-group-26"/>
+</mask>
+<mask id="mask-17">
+<use xlink:href="#compositing-group-26" filter="url(#filter-remove-color-and-invert-alpha)"/>
+</mask>
+<mask id="mask-18">
+<g transform="translate(101.74, 89.232)">
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+</mask>
+<g id="compositing-group-27" mask="url(#mask-18)">
+<g transform="translate(101.74, 89.232)">
+<use xlink:href="#source-5" transform="matrix(1, 0, 0, 1, -5, -5)"/>
+</g>
+</g>
+<g id="compositing-group-28" transform="translate(101.74, 89.232)">
+<g filter="url(#filter-9)" transform="translate(-101.74, -89.232)">
+<rect x="0" y="0" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+</g>
+<g id="compositing-group-29" filter="url(#filter-10)" mask="url(#mask-16)">
+<rect x="0" y="0" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+<g id="compositing-group-30" mask="url(#mask-17)">
+<use xlink:href="#compositing-group-28"/>
+</g>
+<g id="compositing-group-31" transform="translate(101.74, 89.232)">
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="0"/>
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+<mask id="mask-19">
+<use xlink:href="#compositing-group-31"/>
+</mask>
+<mask id="mask-20">
+<use xlink:href="#compositing-group-31" filter="url(#filter-remove-color-and-invert-alpha)"/>
+</mask>
+<mask id="mask-21">
+<g transform="translate(101.74, 89.232)">
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+</mask>
+<g id="compositing-group-32" mask="url(#mask-21)">
+<g transform="translate(101.74, 89.232)">
+<use xlink:href="#source-5" transform="matrix(1, 0, 0, 1, 5, 5)"/>
+</g>
+</g>
+<g id="compositing-group-33" transform="translate(101.74, 89.232)">
+<g filter="url(#filter-11)" transform="translate(-101.74, -89.232)">
+<rect x="0" y="0" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+</g>
+<g id="compositing-group-34" filter="url(#filter-12)" mask="url(#mask-19)">
+<rect x="0" y="0" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+<g id="compositing-group-35" mask="url(#mask-20)">
+<use xlink:href="#compositing-group-33"/>
+</g>
+<g id="compositing-group-36" transform="translate(101.74, 89.232)">
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="0"/>
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+<mask id="mask-22">
+<use xlink:href="#compositing-group-36"/>
+</mask>
+<mask id="mask-23">
+<use xlink:href="#compositing-group-36" filter="url(#filter-remove-color-and-invert-alpha)"/>
+</mask>
+<mask id="mask-24">
+<g transform="translate(101.74, 89.232)">
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+</mask>
+<g id="compositing-group-37" mask="url(#mask-24)">
+<g transform="translate(101.74, 89.232)">
+<use xlink:href="#source-5" transform="matrix(1, 0, 0, 1, -5, 5)"/>
+</g>
+</g>
+<g id="compositing-group-38" transform="translate(101.74, 89.232)">
+<g filter="url(#filter-13)" transform="translate(-101.74, -89.232)">
+<rect x="0" y="0" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+</g>
+<g id="compositing-group-39" filter="url(#filter-14)" mask="url(#mask-22)">
+<rect x="0" y="0" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+<g id="compositing-group-40" mask="url(#mask-23)">
+<use xlink:href="#compositing-group-38"/>
+</g>
+<g id="compositing-group-41" transform="translate(101.74, 89.232)">
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="0"/>
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+<mask id="mask-25">
+<use xlink:href="#compositing-group-41"/>
+</mask>
+<mask id="mask-26">
+<use xlink:href="#compositing-group-41" filter="url(#filter-remove-color-and-invert-alpha)"/>
+</mask>
+<mask id="mask-27">
+<g transform="translate(101.74, 89.232)">
+<rect x="-101.74" y="-89.232" width="1220.88" height="1070.784" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
+</g>
+</mask>
+<g id="compositing-group-42" mask="url(#mask-27)">
+<g transform="translate(101.74, 89.232)">
+<use xlink:href="#source-5" transform="matrix(1, 0, 0, 1, 5, -5)"/>
+</g>
+</g>
+<g id="compositing-group-43" transform="translate(101.74, 89.232)">
+<g filter="url(#filter-15)" transform="translate(-101.74, -89.232)">
+<rect x="0" y="0" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+</g>
+<g id="compositing-group-44" filter="url(#filter-16)" mask="url(#mask-25)">
+<rect x="0" y="0" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+<g id="compositing-group-45" mask="url(#mask-26)">
+<use xlink:href="#compositing-group-43"/>
+</g>
+<linearGradient id="linear-pattern-3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1090" y2="0">
+<stop offset="0" stop-color="rgb(78.431373%, 15.686275%, 100%)" stop-opacity="0"/>
+<stop offset="0.3" stop-color="rgb(78.431373%, 15.686275%, 100%)" stop-opacity="1"/>
+<stop offset="0.7" stop-color="rgb(78.431373%, 15.686275%, 100%)" stop-opacity="1"/>
+<stop offset="1" stop-color="rgb(78.431373%, 15.686275%, 100%)" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<g filter="url(#filter-17)" transform="translate(-101.74, -89.232)">
+<rect x="0" y="0" width="1220.88" height="1070.784" fill="rgb(0%, 0%, 0%)" fill-opacity="1"/>
+</g>
+<use xlink:href="#source-5"/>
+<path fill-rule="nonzero" fill="rgb(94.117647%, 94.117647%, 94.117647%)" fill-opacity="1" d="M 40 680 L 54.621094 680 L 54.621094 766 L 40 766 Z M 40 680 L 143.199219 680 L 143.199219 694.621094 L 40 694.621094 Z M 40 715.691406 L 120.496094 715.691406 L 120.496094 730.3125 L 40 730.3125 Z M 40 751.378906 L 143.199219 751.378906 L 143.199219 766 L 40 766 Z M 40 751.378906 "/>
+<path fill="none" stroke-width="17.85" stroke-linecap="square" stroke-linejoin="round" stroke="rgb(78.431373%, 15.686275%, 100%)" stroke-opacity="1" stroke-miterlimit="10" d="M 186.500727 8.498365 L 297.501817 91.501635 M 297.501817 8.498365 L 186.500727 91.501635 " transform="matrix(0.86, 0, 0, 0.86, 40, 680)"/>
+<path fill="none" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(94.117647%, 94.117647%, 94.117647%)" stroke-opacity="1" stroke-miterlimit="10" d="M 465.49782 8.498365 C 482.067587 8.498365 495.498728 21.929506 495.498728 38.499273 L 495.498728 61.500727 C 495.498728 78.070494 482.067587 91.501635 465.49782 91.501635 L 402.498183 91.501635 C 385.932958 91.501635 372.501817 78.070494 372.501817 61.500727 L 372.501817 38.499273 C 372.501817 21.929506 385.932958 8.498365 402.498183 8.498365 Z M 465.49782 8.498365 " transform="matrix(0.86, 0, 0, 0.86, 40, 680)"/>
+<path fill="none" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(94.117647%, 94.117647%, 94.117647%)" stroke-opacity="1" stroke-miterlimit="10" d="M 570.498728 8.498365 L 663.499273 8.498365 C 680.069041 8.498365 693.500182 21.929506 693.500182 38.499273 L 693.500182 61.500727 C 693.500182 78.070494 680.069041 91.501635 663.499273 91.501635 L 570.498728 91.501635 Z M 570.498728 8.498365 " transform="matrix(0.86, 0, 0, 0.86, 40, 680)"/>
+<path fill="none" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(94.117647%, 94.117647%, 94.117647%)" stroke-opacity="1" stroke-miterlimit="10" d="M 768.500182 0 L 768.500182 61.500727 C 768.500182 78.070494 781.931323 91.501635 798.50109 91.501635 L 857.499092 91.501635 C 874.068859 91.501635 887.5 78.070494 887.5 61.500727 L 887.5 0 " transform="matrix(0.86, 0, 0, 0.86, 40, 680)"/>
+<path fill="none" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(94.117647%, 94.117647%, 94.117647%)" stroke-opacity="1" stroke-miterlimit="10" d="M 1089.998183 8.498365 L 989.498547 8.498365 C 974.586664 8.498365 962.5 20.589571 962.5 35.501453 L 962.5 23.001453 C 962.5 37.913336 974.586664 50 989.498547 50 L 1054.501272 50 C 1069.413154 50 1081.499818 62.086664 1081.499818 76.998547 L 1081.499818 64.498547 C 1081.499818 79.410429 1069.413154 91.501635 1054.501272 91.501635 L 954.001635 91.501635 " transform="matrix(0.86, 0, 0, 0.86, 40, 680)"/>
+<path fill="none" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(78.431373%, 15.686275%, 100%)" stroke-opacity="1" stroke-miterlimit="10" d="M 101.504343 8.496851 C 118.07238 8.496851 131.50417 21.928641 131.50417 38.496678 L 131.50417 61.499429 C 131.50417 78.067466 118.07238 91.499256 101.504343 91.499256 L 38.498218 91.499256 C 21.930181 91.499256 8.498391 78.067466 8.498391 61.499429 L 8.498391 38.496678 C 8.498391 21.928641 21.930181 8.496851 38.498218 8.496851 Z M 101.504343 8.496851 " transform="matrix(0.3612, 0, 0, 0.3612, 448.3796, 810.72)"/>
+<path fill="none" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(78.431373%, 15.686275%, 100%)" stroke-opacity="1" stroke-miterlimit="10" d="M 333.997595 8.496851 L 233.497093 8.496851 C 218.583697 8.496851 206.503738 20.587625 206.503738 35.501021 L 206.503738 22.999291 C 206.503738 37.912687 218.583697 50.003461 233.497093 50.003461 L 298.503928 50.003461 C 313.40651 50.003461 325.497283 62.08342 325.497283 76.996816 L 325.497283 64.495086 C 325.497283 79.408482 313.40651 91.499256 298.503928 91.499256 L 198.003426 91.499256 " transform="matrix(0.3612, 0, 0, 0.3612, 448.3796, 810.72)"/>
+<path fill="none" stroke-width="4" stroke-linecap="butt" stroke-linejoin="round" stroke="url(#linear-pattern-3)" stroke-miterlimit="10" d="M 130.800327 173.001453 L 414.861919 173.001453 M 675.140807 173.001453 L 959.197856 173.001453 " transform="matrix(0.86, 0, 0, 0.86, 40, 680)"/>
+</svg>

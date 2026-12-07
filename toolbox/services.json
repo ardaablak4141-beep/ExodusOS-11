@@ -1,0 +1,457 @@
+[
+ {
+  "name": "DiagTrack",
+  "default": 2,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Bağlı Kullanıcı Deneyimleri ve Telemetri"
+ },
+ {
+  "name": "wuqisvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Kullanım ve kalite içgörüleri (telemetri)"
+ },
+ {
+  "name": "WSAIFabricSvc",
+  "default": 2,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Windows yapay zekâ bileşenleri (Copilot+/Recall)"
+ },
+ {
+  "name": "dmwappushservice",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "WAP push ileti yönlendirme (telemetri)"
+ },
+ {
+  "name": "InventorySvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Envanter ve uyumluluk değerlendirmesi"
+ },
+ {
+  "name": "PcaSvc",
+  "default": 2,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Program Uyumluluk Yardımcısı"
+ },
+ {
+  "name": "WerSvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Windows Hata Raporlama"
+ },
+ {
+  "name": "wercplsupport",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Sorun raporları desteği"
+ },
+ {
+  "name": "diagsvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Tanılama yürütme hizmeti"
+ },
+ {
+  "name": "DPS",
+  "default": 2,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Tanılama İlkesi Hizmeti"
+ },
+ {
+  "name": "WdiServiceHost",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Tanılama hizmeti ana bilgisayarı"
+ },
+ {
+  "name": "WdiSystemHost",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Tanılama sistemi ana bilgisayarı"
+ },
+ {
+  "name": "TroubleshootingSvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Önerilen sorun giderme"
+ },
+ {
+  "name": "whesvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Windows Sağlık ve İyileştirilmiş Deneyimler"
+ },
+ {
+  "name": "Wecsvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Windows Olay Toplayıcı"
+ },
+ {
+  "name": "MapsBroker",
+  "default": 2,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "İndirilen haritalar yöneticisi"
+ },
+ {
+  "name": "lfsvc",
+  "default": 3,
+  "lite": null,
+  "superlite": 4,
+  "desc": "Konum hizmeti"
+ },
+ {
+  "name": "RetailDemo",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Mağaza tanıtım modu"
+ },
+ {
+  "name": "Fax",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Faks"
+ },
+ {
+  "name": "WMPNetworkSvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Windows Media Player ağ paylaşımı"
+ },
+ {
+  "name": "wisvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Windows Insider hizmeti"
+ },
+ {
+  "name": "WpcMonSvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Ebeveyn denetimleri"
+ },
+ {
+  "name": "PhoneSvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Telefon hizmeti"
+ },
+ {
+  "name": "SmsRouter",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "SMS yönlendirici"
+ },
+ {
+  "name": "autotimesvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Hücresel saat"
+ },
+ {
+  "name": "TrkWks",
+  "default": 2,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Dağıtılmış bağlantı izleme istemcisi"
+ },
+ {
+  "name": "WalletService",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Cüzdan hizmeti"
+ },
+ {
+  "name": "SEMgrSvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Ödemeler ve NFC/SE yöneticisi"
+ },
+ {
+  "name": "AJRouter",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "AllJoyn yönlendirici"
+ },
+ {
+  "name": "ALG",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Uygulama katmanı ağ geçidi"
+ },
+ {
+  "name": "CscService",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Çevrimdışı dosyalar"
+ },
+ {
+  "name": "WebClient",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "WebDAV istemcisi"
+ },
+ {
+  "name": "PeerDistSvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "BranchCache"
+ },
+ {
+  "name": "workfolderssvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "İş klasörleri"
+ },
+ {
+  "name": "PushToInstall",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Uzaktan uygulama yükleme"
+ },
+ {
+  "name": "spectrum",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Windows algılama (karma gerçeklik)"
+ },
+ {
+  "name": "MixedRealityOpenXRSvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Karma gerçeklik OpenXR"
+ },
+ {
+  "name": "perceptionsimulation",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Algılama simülasyonu"
+ },
+ {
+  "name": "SharedRealitySvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Uzamsal veri hizmeti"
+ },
+ {
+  "name": "MessagingService",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Mesajlaşma (SMS eşitleme)"
+ },
+ {
+  "name": "OneSyncSvc",
+  "default": 2,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Posta/kişi/takvim eşitleme"
+ },
+ {
+  "name": "AarSvc",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Sesli asistan etkinleştirme"
+ },
+ {
+  "name": "edgeupdate",
+  "default": 2,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Edge güncelleyici"
+ },
+ {
+  "name": "edgeupdatem",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Edge güncelleyici (elle)"
+ },
+ {
+  "name": "MicrosoftEdgeElevationService",
+  "default": 3,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Edge yükseltme hizmeti"
+ },
+ {
+  "name": "LanmanServer",
+  "default": 2,
+  "lite": 3,
+  "superlite": 4,
+  "desc": "Bu bilgisayarın klasörlerini ağda paylaşma (sunucu)"
+ },
+ {
+  "name": "SharedAccess",
+  "default": 3,
+  "lite": null,
+  "superlite": 4,
+  "desc": "İnternet bağlantısı paylaşımı"
+ },
+ {
+  "name": "icssvc",
+  "default": 3,
+  "lite": null,
+  "superlite": 4,
+  "desc": "Mobil etkin nokta"
+ },
+ {
+  "name": "SCardSvr",
+  "default": 3,
+  "lite": null,
+  "superlite": 4,
+  "desc": "Akıllı kart"
+ },
+ {
+  "name": "ScDeviceEnum",
+  "default": 3,
+  "lite": null,
+  "superlite": 4,
+  "desc": "Akıllı kart cihaz numaralandırma"
+ },
+ {
+  "name": "SCPolicySvc",
+  "default": 3,
+  "lite": null,
+  "superlite": 4,
+  "desc": "Akıllı kart kaldırma ilkesi"
+ },
+ {
+  "name": "SSDPSRV",
+  "default": 3,
+  "lite": null,
+  "superlite": 4,
+  "desc": "SSDP keşfi"
+ },
+ {
+  "name": "upnphost",
+  "default": 3,
+  "lite": null,
+  "superlite": 4,
+  "desc": "UPnP cihaz ana bilgisayarı"
+ },
+ {
+  "name": "fdPHost",
+  "default": 3,
+  "lite": null,
+  "superlite": 4,
+  "desc": "İşlev keşfi sağlayıcısı"
+ },
+ {
+  "name": "FDResPub",
+  "default": 3,
+  "lite": null,
+  "superlite": 4,
+  "desc": "İşlev keşfi kaynak yayımı"
+ },
+ {
+  "name": "lltdsvc",
+  "default": 3,
+  "lite": null,
+  "superlite": 4,
+  "desc": "Ağ topolojisi eşleyicisi"
+ },
+ {
+  "name": "QWAVE",
+  "default": 3,
+  "lite": null,
+  "superlite": 4,
+  "desc": "Kaliteli ses video deneyimi"
+ },
+ {
+  "name": "CDPSvc",
+  "default": 2,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Bağlı cihazlar platformu (Phone Link, yakın paylaşım)"
+ },
+ {
+  "name": "CDPUserSvc",
+  "default": 2,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Bağlı cihazlar kullanıcı hizmeti"
+ },
+ {
+  "name": "BcastDVRUserService",
+  "default": 3,
+  "lite": null,
+  "superlite": 4,
+  "desc": "Oyun kaydı (Game DVR)"
+ },
+ {
+  "name": "WSearch",
+  "default": 2,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "Arama dizini (dosya içeriği arama)"
+ },
+ {
+  "name": "Spooler",
+  "default": 2,
+  "lite": null,
+  "superlite": 3,
+  "desc": "Yazdırma biriktiricisi (yazıcı)"
+ },
+ {
+  "name": "SysMain",
+  "default": 2,
+  "lite": 4,
+  "superlite": 4,
+  "desc": "SysMain (önceden belleğe alma)"
+ },
+ {
+  "name": "DoSvc",
+  "default": 2,
+  "lite": null,
+  "superlite": 3,
+  "desc": "Teslim iyileştirme"
+ },
+ {
+  "name": "uhssvc",
+  "default": 3,
+  "lite": null,
+  "superlite": 4,
+  "desc": "Microsoft Update sağlık hizmeti"
+ }
+]
