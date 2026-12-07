@@ -406,6 +406,8 @@ try { Set-MemoryOptimizer $true } catch {}
 try { Set-AppAutoUpdate $true } catch {}
 # Güncellemeden sonra eski bileşen sürümleri boştayken silinsin (Windows ~30 gün bekliyor; VM'de 2,8 GB)
 try { Set-ComponentCleanup $true } catch {}
+# ExodusOS katman güncellemeleri: GitHub'dan imzalı paket, günlük denetim + bildirim, varsayılan otomatik kurulum
+try { Set-UpdateChannel $true } catch {}
 Start-Sleep -Seconds 120
 # Gereksiz bileşen kaldırma + bileşen deposu küçültme: arka planda, düşük öncelikle, bir kez
 if (-not (Test-Path 'C:\Windows\Setup\Scripts\slim.log')) {

@@ -232,6 +232,20 @@ EN = {
     # --- lib
     "  {0} servisi bu sistemde yok, atlandı.": "  Service {0} is not on this system, skipped.",
     "  (TI komutu {0} koduyla bitti: {1})": "  (TI command finished with code {0}: {1})",
+    # --- Güncelleme
+    "Güncelleme": "Updates",
+    "ExodusOS araçları (Toolbox, Memory ve ayarları) GitHub'dan imzalı paketlerle güncellenir. Windows'un kendi güncellemeleri Windows Update'ten gelir.": "ExodusOS tools (Toolbox, Memory and their settings) are updated from GitHub with signed packages. Windows itself is updated by Windows Update.",
+    "Güncelleme kanalı açılıyor": "Turning on updates", "Güncellemeler kapalı": "Updates are off",
+    "ExodusOS güncellemeleri denetlenmiyor.": "ExodusOS updates are not being checked.", "henüz yok": "not yet",
+    "ExodusOS {0} kuruluyor...": "Installing ExodusOS {0}...", "Toolbox birazdan yeniden açılacak.": "Toolbox will reopen shortly.",
+    "Şimdi güncelle": "Update now", "Şimdi denetle": "Check now",
+    "Toolbox kapanacak, güncelleme kurulacak ve Toolbox yeniden açılacak (yarım dakika kadar). Devam edilsin mi?": "Toolbox will close, install the update and reopen (about half a minute). Continue?",
+    "ExodusOS {0} hazır": "ExodusOS {0} is ready", "Kurulu sürüm: {0} · Son denetim: {1}": "Installed version: {0} · Last check: {1}",
+    "Güncellemeler denetleniyor": "Checking for updates", "✓ ExodusOS {0} hazır.": "✓ ExodusOS {0} is ready.", "✓ ExodusOS güncel.": "✓ ExodusOS is up to date.",
+    "ExodusOS güncel": "ExodusOS is up to date", "Son sorun": "Last problem", "Yenilikler": "What's new",
+    "Otomatik güncelleme: {0}": "Automatic updates: {0}", "Güncellemeleri otomatik kur": "Install updates automatically",
+    "Yeni sürüm gelince arka planda kurulur ve bildirim gösterilir. Toolbox açıkken kurulmaz; bir sorun çıkarsa eski sürüm kendiliğinden geri yüklenir.": "New versions install in the background and show a notification. Nothing installs while Toolbox is open; if something goes wrong, the previous version is restored automatically.",
+    "Güncelleme günlüğü": "Update log", "Denetim ve kurulum kayıtları.": "Check and install records.",
 }
 
 

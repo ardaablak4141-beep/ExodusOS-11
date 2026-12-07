@@ -3,7 +3,8 @@
  * 2) Kullanıcının "\ExodusOS\Toolbox_<kullanıcı>" görevi varsa onu çalıştırır: Toolbox onay penceresi olmadan yönetici açılır.
  *    Görev yoksa kendini yönetici olarak (/elevated) yeniden başlatır (onay penceresi bir kez çıkar).
  * 3) Toolbox penceresi gelene kadar hemen küçük bir "açılıyor" ekranı gösterir; pencere gelince onu öne getirip kapanır.
- * 4) /elevated: Toolbox'ı konsol penceresi olmadan başlatır. */
+ * 4) /elevated: Toolbox'ı konsol penceresi olmadan başlatır.
+ * 5) /page:update: Toolbox'ı Güncelleme sayfasında açar (bildirimden). */
 #include <windows.h>
 #include <shellapi.h>
 #include <shlwapi.h>
@@ -109,11 +110,24 @@ static void Splash(HINSTANCE h) {
     MSG msg; while (GetMessageW(&msg, NULL, 0, 0) > 0) { TranslateMessage(&msg); DispatchMessageW(&msg); }
 }
 
+/* /page:update (bildirim, exodusos:update): Toolbox açılınca ya da öne gelince o sayfayı açsın */
+static void RequestPage(const wchar_t *args) {
+    const wchar_t *p = wcsstr(args, L"/page:"); wchar_t path[MAX_PATH]; char page[32]; int i = 0;
+    if (!p) return;
+    for (p += 6; *p && *p != L' ' && *p != L'"' && i < 31; p++) page[i++] = (char)*p;
+    page[i] = 0;
+    if (!GetEnvironmentVariableW(L"LOCALAPPDATA", path, MAX_PATH)) return;
+    lstrcatW(path, L"\\ExodusOS"); CreateDirectoryW(path, NULL); lstrcatW(path, L"\\toolbox-page.txt");
+    HANDLE f = CreateFileW(path, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (f != INVALID_HANDLE_VALUE) { DWORD w; WriteFile(f, page, i, &w, NULL); CloseHandle(f); }
+}
+
 int WINAPI wWinMain(HINSTANCE h, HINSTANCE p, LPWSTR a, int n) {
     wchar_t self[MAX_PATH], dir[MAX_PATH], sys[MAX_PATH], cmd[2048], user[256] = L"";
     GetModuleFileNameW(NULL, self, MAX_PATH); lstrcpyW(dir, self); PathRemoveFileSpecW(dir);
     GetSystemDirectoryW(sys, MAX_PATH);
     if (!wcsstr(a, L"/elevated")) {
+        RequestPage(a);
         HWND tb = ToolboxWindow();
         if (tb) { AllowSetForegroundWindow(ASFW_ANY); Activate(tb); return 0; }
         /* başka bir başlatıcı zaten açılış ekranını gösteriyorsa onu öne getir, ikinci kez başlatma */

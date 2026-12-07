@@ -170,3 +170,11 @@ RAM/CPU: telemetri/CEIP/deneyim zamanlanmış görevleri kapat (203 aktif görev
   component-cleanup.log. VM'de 2,8 GB kazandırdı. Yeni ISO temiz kurulum: tam sistem 57/57, Toolbox 90/90.
 - Adil boşta karşılaştırma (6 Aralık gece, iki sistem de tam güncel + bakım bitmiş): işlemci ≈ aynı (%3,6 / %3,3),
   işlem −37%, RAM −12%, taahhüt −18%, disk −39%. Ayrıntı: OLCUM-RAPORU.md.
+
+## 7 Aralık — Güncelleme kanalı (GitHub, imzalı) — [x] yapıldı, VM'de test edildi
+- Depo: github.com/ardaablak4141-beep/ExodusOS-11 (herkese açık; ISO ve Windows dosyaları yok, Windows logolu görseller yok).
+- Toolbox + sistem dosyaları + birikimli ayar betikleri; günlük denetim, otomatik kurulum, bildirim, Toolbox > Güncelleme sayfası.
+- VM testleri: otomatik kurulum 1.0→1.1 (Toolbox + C:\Windows altındaki dosyalar + Windhawk + ayar betiği) ✓; bildirim → Güncelleme
+  sayfası ✓; elle "Şimdi güncelle" (Toolbox kapanıp yeniden açılıyor) ✓; bozuk sürümde Toolbox ve sistem dosyaları geri alınıyor ✓;
+  sahte imza ✓ ve bozuk paket ✓ reddediliyor.
+- [ ] Yeni ISO (kanal içinde) derlenip `base` etiketi atılacak; USB yeniden yazılacak.

@@ -397,6 +397,72 @@ function Set-ComponentCleanup([bool]$On) {
     Register-ScheduledTask -TaskName 'ComponentCleanup' -TaskPath '\ExodusOS\' -Xml $xml -Force -ErrorAction Stop | Out-Null
 }
 
+# ---------------------------------------------------------------- ExodusOS güncellemeleri (GitHub, imzalı)
+# \ExodusOS\UpdateCheck (SYSTEM): açılıştan 10 dk sonra ve her gün denetler; \ExodusOS\UpdateApply (SYSTEM): isteğe bağlı kurar;
+# \ExodusOS\UpdateNotify (Users): bildirimi gösterir. exodusos:update adresi Toolbox'ı Güncelleme sayfasında açar.
+function Get-UpdateTaskXml([string]$Desc, [string]$Triggers, [string]$Principal, [string]$Command, [string]$Arguments, [string]$Extra = '') {
+    @"
+<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo><Description>$Desc</Description></RegistrationInfo>
+  <Triggers>$Triggers</Triggers>
+  <Principals>$Principal</Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy><DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries><StartWhenAvailable>true</StartWhenAvailable>$Extra
+    <IdleSettings><StopOnIdleEnd>false</StopOnIdleEnd><RestartOnIdle>false</RestartOnIdle></IdleSettings>
+    <ExecutionTimeLimit>PT1H</ExecutionTimeLimit><Priority>7</Priority><Enabled>true</Enabled><Hidden>true</Hidden>
+  </Settings>
+  <Actions Context="Author"><Exec><Command>$Command</Command><Arguments>$Arguments</Arguments></Exec></Actions>
+</Task>
+"@
+}
+
+function Test-UpdateChannel {
+    Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache\Tree\ExodusOS\UpdateCheck'
+}
+
+function Set-UpdateChannel([bool]$On) {
+    <# Yönetici yetkisi gerekir. Kapatınca görevler ve exodusos: adresi kaldırılır (kurulu sürüm kalır). #>
+    $names = 'UpdateCheck', 'UpdateApply', 'UpdateNotify'
+    if (-not $On) {
+        foreach ($n in $names) { Unregister-ScheduledTask -TaskName $n -TaskPath '\ExodusOS\' -Confirm:$false -ErrorAction SilentlyContinue }
+        Remove-Item 'HKLM:\SOFTWARE\Classes\exodusos' -Recurse -Force -ErrorAction SilentlyContinue
+        return
+    }
+    $tbx = Split-Path -Parent $Global:ExodusLibPath
+    $sys = '<Principal id="Author"><UserId>S-1-5-18</UserId><RunLevel>HighestAvailable</RunLevel></Principal>'
+    $ps  = '-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File'
+    $day = (Get-Date).Date.AddHours(11).ToString('yyyy-MM-ddTHH:mm:ss')
+    $chk = "<BootTrigger><Enabled>true</Enabled><Delay>PT10M</Delay></BootTrigger>" +
+           "<CalendarTrigger><StartBoundary>$day</StartBoundary><Enabled>true</Enabled><RandomDelay>PT2H</RandomDelay><ScheduleByDay><DaysInterval>1</DaysInterval></ScheduleByDay></CalendarTrigger>"
+    Register-ScheduledTask -TaskName 'UpdateCheck' -TaskPath '\ExodusOS\' -Force -ErrorAction Stop -Xml (Get-UpdateTaskXml 'ExodusOS: güncelleme denetimi (GitHub, imzalı)' $chk $sys 'powershell.exe' "$ps `"$tbx\updater.ps1`" -Check" '<RunOnlyIfNetworkAvailable>true</RunOnlyIfNetworkAvailable>') | Out-Null
+    Register-ScheduledTask -TaskName 'UpdateApply' -TaskPath '\ExodusOS\' -Force -ErrorAction Stop -Xml (Get-UpdateTaskXml 'ExodusOS: hazır güncellemeyi kur' '' $sys 'powershell.exe' "$ps `"$tbx\updater.ps1`" -Apply") | Out-Null
+    $usr = '<Principal id="Author"><GroupId>S-1-5-32-545</GroupId><RunLevel>LeastPrivilege</RunLevel></Principal>'
+    Register-ScheduledTask -TaskName 'UpdateNotify' -TaskPath '\ExodusOS\' -Force -ErrorAction Stop -Xml (Get-UpdateTaskXml 'ExodusOS: güncelleme bildirimi' '<LogonTrigger><Enabled>true</Enabled><Delay>PT2M</Delay></LogonTrigger>' $usr 'conhost.exe' "--headless powershell.exe $ps `"$tbx\update-notify.ps1`"") | Out-Null
+    # exodusos:update -> Toolbox'ı Güncelleme sayfasında aç (bildirime tıklayınca)
+    $k = 'HKLM:\SOFTWARE\Classes\exodusos'
+    New-Item "$k\shell\open\command" -Force | Out-Null
+    Set-ItemProperty $k -Name '(default)' -Value 'URL:ExodusOS'; Set-ItemProperty $k -Name 'URL Protocol' -Value ''
+    Set-ItemProperty "$k\shell\open\command" -Name '(default)' -Value "`"$tbx\ExodusToolbox.exe`" /page:update"
+}
+
+function Get-UpdateInfo {
+    $s = Get-ItemProperty 'HKLM:\SOFTWARE\ExodusOS\Update' -ErrorAction SilentlyContinue
+    $vf = Join-Path (Split-Path -Parent $Global:ExodusLibPath) 'version.txt'
+    [pscustomobject]@{
+        Installed = if (Test-Path $vf) { (Get-Content $vf -First 1).Trim() } else { '1.0' }
+        Available = [string]$s.Available; Notes = [string]$s.Notes; LastCheck = [string]$s.LastCheck
+        LastError = [string]$s.LastError; Applying = [string]$s.Applying; LastInstall = [string]$s.LastInstall
+        Auto = if ($null -eq $s.AutoInstall) { $true } else { [bool]$s.AutoInstall }
+    }
+}
+
+function Set-UpdateAuto([bool]$On) {
+    $k = 'HKLM:\SOFTWARE\ExodusOS\Update'; if (-not (Test-Path $k)) { New-Item $k -Force | Out-Null }
+    Set-ItemProperty $k -Name AutoInstall -Value ([int]$On) -Type DWord
+}
+
 function Uninstall-App {
     param([string]$Id, [string]$Name = $Id)
     if (-not (Test-Winget)) { Write-Log 'winget bulunamadı.'; return }

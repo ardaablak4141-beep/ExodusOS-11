@@ -1,0 +1,17 @@
+# ExodusOS güncellemelerinde Toolbox dışındaki sistem dosyaları: depo yolu -> Windows'taki yeri (build.sh ile aynı).
+# Klasörse içindeki tüm (git'in izlediği) dosyalar. Pakete yalnızca temel sürümden (ISO'nun derlendiği "base" etiketi)
+# bu yana değişenler girer. Ayar değişiklikleri (kayıt defteri, hizmetler) için updates/<sürüm>/migrate.ps1 yazılır.
+payload/lite.ps1                      -> Windows/Setup/Scripts/lite.ps1
+payload/windhawk/golden               -> Windows/Setup/Scripts/windhawk/golden
+payload/windhawk/exodus-windhawk.reg  -> Windows/Setup/Scripts/windhawk/exodus-windhawk.reg
+payload/windhawk/start.png            -> Windows/Setup/Scripts/windhawk/start.png
+payload/windhawk/start@2x.png         -> Windows/Setup/Scripts/windhawk/start@2x.png
+branding/oemlogo.bmp                  -> Windows/Web/ExodusOS/oemlogo.bmp
+branding/wallpapers                   -> Windows/Web/Wallpaper/ExodusOS
+branding/wallpapers/gezegen.jpg       -> Windows/Web/Screen/img101.jpg
+branding/wallpapers/dalga.jpg         -> Windows/Web/Screen/img102.jpg
+branding/wallpapers/neon-sehir.jpg    -> Windows/Web/Screen/img103.jpg
+branding/wallpapers/galaksi.jpg       -> Windows/Web/Screen/img104.jpg
+branding/wallpapers/gol.jpg           -> Windows/Web/Screen/img105.jpg
+branding/themes                       -> Windows/Resources/Themes
+branding/user                         -> ProgramData/Microsoft/User Account Pictures

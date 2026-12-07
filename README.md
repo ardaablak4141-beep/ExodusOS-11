@@ -90,3 +90,33 @@ En az 20 GB boş alan gerekir. Sıkıştırma aşaması 10–20 dakika sürebili
 - Yerel kullanıcı adı verirsen şifresiz oluşturulur. İlk girişten sonra şifre koy.
 - Önce sanal makinede (VirtualBox / virt-manager) dene.
 - **Dağıtım:** Bu araç kişisel kullanım içindir. Değiştirilmiş Windows ISO'larını internette paylaşmak Microsoft lisansına aykırıdır. Paylaşmak istersen ISO'yu değil bu araç setini paylaş; herkes kendi ISO'sunu üretsin.
+
+## Güncellemeler (Windows Update gibi)
+
+Kurulu ExodusOS sistemleri her gün bu depodaki son sürümü denetler; yeni sürüm varsa indirir, doğrular ve
+(varsayılan olarak) kendiliğinden kurar, ardından Windows bildirimi gösterir. Toolbox > **Güncelleme** sayfasından
+elle denetlenebilir, otomatik kurulum kapatılabilir. Windows'un kendi güncellemeleri yine Windows Update'ten gelir.
+
+Bir güncellemede neler gelir:
+- **Toolbox klasörünün tamamı** (Toolbox, ExodusOS Memory, güncelleyicinin kendisi).
+- **Sistem dosyaları**: `updates/system-files.txt` eşlemesindeki dosyalardan ISO'dan (`base` etiketi) bu yana değişenler —
+  duvar kâğıtları, kilit ekranı, temalar, kullanıcı resimleri, Windhawk stilleri (değişince yeniden uygulanır), kurulum betikleri.
+- **Ayar değişiklikleri**: `updates/<sürüm>/migrate.ps1` (SYSTEM olarak çalışır). Birikimlidir: 1.0'dan 1.3'e geçen sistem
+  1.1, 1.2 ve 1.3'ün betiklerini sırayla çalıştırır. Kayıt defteri, hizmet, görev gibi her değişiklik buraya yazılır.
+
+Güvenlik: paketin manifesti RSA-3072 ile imzalanır. Gizli anahtar yalnızca geliştiricinin bilgisayarındadır
+(`tools/make-signing-key.sh`, `~/.config/exodusos/signing/` — **yedekleyin**); açık anahtar `toolbox/update-key.xml`.
+İmzası ya da SHA-256 özeti tutmayan paket kurulmaz. Kurulumda bir adım başarısız olursa Toolbox ve sistem dosyaları
+eski hâline döner, kullanıcıya bildirilir ve o sürüm otomatik olarak yeniden denenmez.
+
+Yayınlamak:
+
+```bash
+mkdir -p updates/1.1 && $EDITOR updates/1.1/notes.md      # sürüm notları (bildirimde ve Toolbox'ta görünür)
+# gerekirse: updates/1.1/migrate.ps1 (ayar değişiklikleri; başarılıysa exit 0)
+git add -A && git commit -m "..."                          # değişiklikler işlenmiş olmalı
+tools/release.sh 1.1                                       # paketler, imzalar, GitHub'da v1.1 olarak yayınlar
+```
+
+Denemek için önce `DRY=1 tools/release.sh 1.1` (yalnızca `work/release/1.1/` üretir).
+Yeni ISO derlendiğinde o commit'i `git tag -f base` ile işaretleyin ve etiketi gönderin (`git push -f origin base`).

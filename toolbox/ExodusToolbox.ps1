@@ -19,7 +19,7 @@ if (-not $isAdmin -or $MyInvocation.InvocationName -ne '.') {
 
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $ScriptPath
-$Version = '1.0'
+$Version = if (Test-Path "$Root\version.txt") { (Get-Content "$Root\version.txt" -First 1).Trim() } else { '1.0' }
 
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, System.Windows.Forms
 . "$Root\lib.ps1"
@@ -574,6 +574,57 @@ function Show-Look {
     foreach ($it in $themeItems) { $UI.PageHost.Children.Add((New-ItemCard $it { Show-Look })) | Out-Null }
 }
 
+function Show-Update {
+    Set-Page 'Güncelleme' 'ExodusOS araçları (Toolbox, Memory ve ayarları) GitHub''dan imzalı paketlerle güncellenir. Windows''un kendi güncellemeleri Windows Update''ten gelir.'
+    $u = Get-UpdateInfo
+    if (-not (Test-UpdateChannel)) {
+        $on = New-Button 'Aç' -Primary
+        $on.Add_Click({ Start-ExodusTask 'Güncelleme kanalı açılıyor' 'Set-UpdateChannel $true; Write-Log "✓ Tamam."' -OnDone { Show-Update } })
+        $UI.PageHost.Children.Add((New-Card 'Güncellemeler kapalı' 'ExodusOS güncellemeleri denetlenmiyor.' $on)) | Out-Null
+        return
+    }
+    $last = if ($u.LastCheck) { ([datetime]$u.LastCheck).ToString('dd.MM.yyyy HH:mm') } else { L 'henüz yok' }
+    if ($u.Applying) {
+        $UI.PageHost.Children.Add((New-Card ((L 'ExodusOS {0} kuruluyor...') -f $u.Applying) 'Toolbox birazdan yeniden açılacak.' $null)) | Out-Null
+    } elseif ($u.Available) {
+        $go = New-Button 'Şimdi güncelle' -Primary
+        $go.Add_Click({
+            if (-not (Confirm-Action 'Toolbox kapanacak, güncelleme kurulacak ve Toolbox yeniden açılacak (yarım dakika kadar). Devam edilsin mi?')) { return }
+            Start-ScheduledTask -TaskPath '\ExodusOS\' -TaskName 'UpdateApply'
+            $flag = Join-Path $env:LOCALAPPDATA 'ExodusOS\toolbox-page.txt'
+            $cmd = "Start-Sleep 3; while ((Get-ScheduledTask -TaskPath '\ExodusOS\' -TaskName UpdateApply).State -eq 'Running') { Start-Sleep 1 }; " +
+                   "New-Item -ItemType Directory (Split-Path '$flag') -Force | Out-Null; Set-Content '$flag' 'update'; Start-Process '$Root\ExodusToolbox.exe'"
+            Start-Process powershell.exe -WindowStyle Hidden -ArgumentList '-NoProfile', '-Command', $cmd
+            $Sync.Busy = $false; $Window.Close()
+        })
+        $UI.PageHost.Children.Add((New-Card ((L 'ExodusOS {0} hazır') -f $u.Available) ((L 'Kurulu sürüm: {0} · Son denetim: {1}') -f $u.Installed, $last) $go)) | Out-Null
+    } else {
+        $chk = New-Button 'Şimdi denetle'
+        $chk.Add_Click({
+            Start-ExodusTask 'Güncellemeler denetleniyor' @'
+Start-ScheduledTask -TaskPath '\ExodusOS\' -TaskName 'UpdateCheck'; Start-Sleep 2
+for ($i = 0; $i -lt 120 -and (Get-ScheduledTask -TaskPath '\ExodusOS\' -TaskName 'UpdateCheck').State -eq 'Running'; $i++) { Start-Sleep 1 }
+$u = Get-UpdateInfo
+if ($u.LastError) { Write-Log ('✗ ' + $u.LastError) } elseif ($u.Available) { Write-Log ((L '✓ ExodusOS {0} hazır.') -f $u.Available) } else { Write-Log '✓ ExodusOS güncel.' }
+'@ -OnDone { Show-Update }
+        })
+        $UI.PageHost.Children.Add((New-Card 'ExodusOS güncel' ((L 'Kurulu sürüm: {0} · Son denetim: {1}') -f $u.Installed, $last) $chk)) | Out-Null
+    }
+    if ($u.LastError) { $UI.PageHost.Children.Add((New-Card 'Son sorun' $u.LastError $null)) | Out-Null }
+    if ($u.Notes) {
+        $UI.PageHost.Children.Add((New-Section 'Yenilikler')) | Out-Null
+        $nb = New-Object Windows.Controls.Border; $nb.Background = $C.Raised; $nb.CornerRadius = 10; $nb.Padding = '18,14'; $nb.Margin = '0,0,0,8'
+        $nt = New-Object Windows.Controls.TextBlock; $nt.Text = ($u.Notes -replace '(?m)^#+\s*', ''); $nt.TextWrapping = 'Wrap'; $nt.Foreground = $C.Silver; $nt.FontSize = 13
+        $nb.Child = $nt; $UI.PageHost.Children.Add($nb) | Out-Null
+    }
+    $UI.PageHost.Children.Add((New-Section 'Ayarlar')) | Out-Null
+    $sw = New-Object Windows.Controls.CheckBox; $sw.Style = $Window.FindResource('Switch'); $sw.IsChecked = $u.Auto
+    $sw.Add_Click({ param($s) try { Set-UpdateAuto ([bool]$s.IsChecked); Write-Log ('Otomatik güncelleme: ' + $(if ($s.IsChecked) { L 'Açık' } else { L 'Kapalı' })) } catch { Write-Log "✗ Hata: $($_.Exception.Message)" } })
+    $UI.PageHost.Children.Add((New-Card 'Güncellemeleri otomatik kur' 'Yeni sürüm gelince arka planda kurulur ve bildirim gösterilir. Toolbox açıkken kurulmaz; bir sorun çıkarsa eski sürüm kendiliğinden geri yüklenir.' $sw)) | Out-Null
+    $lg = New-Button 'Aç'; $lg.Add_Click({ $f = Join-Path $env:ProgramData 'ExodusOS\update.log'; if (Test-Path $f) { Start-Process notepad.exe $f } })
+    $UI.PageHost.Children.Add((New-Card 'Güncelleme günlüğü' 'Denetim ve kurulum kayıtları.' $lg)) | Out-Null
+}
+
 function Show-About {
     Set-Page 'Hakkında' ''
     $UI.PageHost.Children.Add((New-Card "ExodusOS Toolbox $Version" "ExodusOS 11 $Mode için yardımcı araç. Tüm işlemler Windows'un kendi araçlarıyla (kayıt defteri, servisler, DISM, winget) yapılır ve geri alınabilir." $null)) | Out-Null
@@ -587,7 +638,7 @@ function Show-About {
 # ------------------------------------------------------------------ Gezinme
 $pages = @{
     NavHome = { Show-Home }; NavApps = { Show-Apps }; NavComp = { Show-Components }
-    NavTweaks = { Show-Tweaks }; NavLook = { Show-Look }; NavMaint = { Show-Maintenance }; NavAbout = { Show-About }
+    NavTweaks = { Show-Tweaks }; NavLook = { Show-Look }; NavMaint = { Show-Maintenance }; NavUpdate = { Show-Update }; NavAbout = { Show-About }
 }
 foreach ($k in $pages.Keys) {
     $UI[$k].Tag = $UI[$k].Tag   # simge Tag'de kalır
@@ -607,10 +658,21 @@ $Window.Add_Closing({
     if ($Sync.Busy -and -not (Confirm-Action 'Bir işlem hâlâ sürüyor. Yine de kapatılsın mı?')) { $e.Cancel = $true }
 })
 
+# exodusos:update (bildirim) ya da güncelleme sonrası yeniden açılış: istenen sayfayı aç
+$PageFlag = Join-Path $env:LOCALAPPDATA 'ExodusOS\toolbox-page.txt'
+function Open-RequestedPage {
+    if (-not (Test-Path $PageFlag)) { return }
+    $pg = (Get-Content $PageFlag -First 1 -ErrorAction SilentlyContinue); Remove-Item $PageFlag -Force -ErrorAction SilentlyContinue
+    if ($pg -eq 'update') { if ($UI.NavUpdate.IsChecked) { Show-Update } else { $UI.NavUpdate.IsChecked = $true } }
+}
+$Global:PageReady = $false
+$Window.Add_Activated({ if ($Global:PageReady) { Open-RequestedPage } })
+
 Write-Log "ExodusOS Toolbox $Version açıldı ($Mode, derleme $OsBuild)."
 # Pencere önce görünür, ana sayfa hemen ardından dolar (algılanan açılış ~1 sn daha hızlı)
 [void]$Window.Dispatcher.BeginInvoke([Windows.Threading.DispatcherPriority]::Background, [action]{
-    Show-Home; $StartMarks.Add("anasayfa=$($StartWatch.ElapsedMilliseconds)")
+    if (Test-Path $PageFlag) { Open-RequestedPage } else { Show-Home }
+    $Global:PageReady = $true; $StartMarks.Add("anasayfa=$($StartWatch.ElapsedMilliseconds)")
     try {
         $proc = ((Get-Date) - (Get-Process -Id $PID).StartTime).TotalMilliseconds
         Add-Content -Path (Join-Path (Split-Path $ExodusLogFile) 'toolbox-startup.log') -Encoding UTF8 -Value (

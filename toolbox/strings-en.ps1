@@ -323,6 +323,29 @@ $Global:ExodusDict['Lisans'] = 'License'
 $Global:ExodusDict['ExodusOS kişisel kullanım için resmi Windows 11 kurulumundan üretilir. Windows lisansınız geçerliliğini korur; değiştirilmiş kurulum dosyalarını başkalarıyla paylaşmayın.'] = 'ExodusOS is built for personal use from the official Windows 11 installation. Your Windows license stays valid; do not share modified installation files with others.'
 $Global:ExodusDict['  {0} servisi bu sistemde yok, atlandı.'] = '  Service {0} is not on this system, skipped.'
 $Global:ExodusDict['  (TI komutu {0} koduyla bitti: {1})'] = '  (TI command finished with code {0}: {1})'
+$Global:ExodusDict['ExodusOS araçları (Toolbox, Memory ve ayarları) GitHub''dan imzalı paketlerle güncellenir. Windows''un kendi güncellemeleri Windows Update''ten gelir.'] = 'ExodusOS tools (Toolbox, Memory and their settings) are updated from GitHub with signed packages. Windows itself is updated by Windows Update.'
+$Global:ExodusDict['Güncelleme kanalı açılıyor'] = 'Turning on updates'
+$Global:ExodusDict['Güncellemeler kapalı'] = 'Updates are off'
+$Global:ExodusDict['ExodusOS güncellemeleri denetlenmiyor.'] = 'ExodusOS updates are not being checked.'
+$Global:ExodusDict['henüz yok'] = 'not yet'
+$Global:ExodusDict['ExodusOS {0} kuruluyor...'] = 'Installing ExodusOS {0}...'
+$Global:ExodusDict['Toolbox birazdan yeniden açılacak.'] = 'Toolbox will reopen shortly.'
+$Global:ExodusDict['Şimdi güncelle'] = 'Update now'
+$Global:ExodusDict['Şimdi denetle'] = 'Check now'
+$Global:ExodusDict['Toolbox kapanacak, güncelleme kurulacak ve Toolbox yeniden açılacak (yarım dakika kadar). Devam edilsin mi?'] = 'Toolbox will close, install the update and reopen (about half a minute). Continue?'
+$Global:ExodusDict['ExodusOS {0} hazır'] = 'ExodusOS {0} is ready'
+$Global:ExodusDict['Kurulu sürüm: {0} · Son denetim: {1}'] = 'Installed version: {0} · Last check: {1}'
+$Global:ExodusDict['Güncellemeler denetleniyor'] = 'Checking for updates'
+$Global:ExodusDict['✓ ExodusOS {0} hazır.'] = '✓ ExodusOS {0} is ready.'
+$Global:ExodusDict['✓ ExodusOS güncel.'] = '✓ ExodusOS is up to date.'
+$Global:ExodusDict['ExodusOS güncel'] = 'ExodusOS is up to date'
+$Global:ExodusDict['Son sorun'] = 'Last problem'
+$Global:ExodusDict['Yenilikler'] = 'What''s new'
+$Global:ExodusDict['Otomatik güncelleme: {0}'] = 'Automatic updates: {0}'
+$Global:ExodusDict['Güncellemeleri otomatik kur'] = 'Install updates automatically'
+$Global:ExodusDict['Yeni sürüm gelince arka planda kurulur ve bildirim gösterilir. Toolbox açıkken kurulmaz; bir sorun çıkarsa eski sürüm kendiliğinden geri yüklenir.'] = 'New versions install in the background and show a notification. Nothing installs while Toolbox is open; if something goes wrong, the previous version is restored automatically.'
+$Global:ExodusDict['Güncelleme günlüğü'] = 'Update log'
+$Global:ExodusDict['Denetim ve kurulum kayıtları.'] = 'Check and install records.'
 $Global:ExodusPatterns = @(
     ,@('^Derleme\ (.+?)\ ·\ Toolbox\ (.+?)$', 'Build ${1} · Toolbox ${2}')
     ,@('^✗\ Hata:\ (.+?)$', '✗ Error: ${1}')
@@ -375,4 +398,9 @@ $Global:ExodusPatterns = @(
     ,@('^ExodusOS\ 11\ (.+?)\ için\ yardımcı\ araç\.\ Tüm\ işlemler\ Windows''un\ kendi\ araçlarıyla\ \(kayıt\ defteri,\ servisler,\ DISM,\ winget\)\ yapılır\ ve\ geri\ alınabilir\.$', 'Companion tool for ExodusOS 11 ${1}. Everything is done with Windows'' own tools (registry, services, DISM, winget) and can be undone.')
     ,@('^\ \ (.+?)\ servisi\ bu\ sistemde\ yok,\ atlandı\.$', '  Service ${1} is not on this system, skipped.')
     ,@('^\ \ \(TI\ komutu\ (.+?)\ koduyla\ bitti:\ (.+?)\)$', '  (TI command finished with code ${1}: ${2})')
+    ,@('^ExodusOS\ (.+?)\ kuruluyor\.\.\.$', 'Installing ExodusOS ${1}...')
+    ,@('^ExodusOS\ (.+?)\ hazır$', 'ExodusOS ${1} is ready')
+    ,@('^Kurulu\ sürüm:\ (.+?)\ ·\ Son\ denetim:\ (.+?)$', 'Installed version: ${1} · Last check: ${2}')
+    ,@('^✓\ ExodusOS\ (.+?)\ hazır\.$', '✓ ExodusOS ${1} is ready.')
+    ,@('^Otomatik\ güncelleme:\ (.+?)$', 'Automatic updates: ${1}')
 )
