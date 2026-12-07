@@ -6,7 +6,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; cd "$HERE"
 VER="${1:-}"; [[ $VER =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || { echo "Kullanım: $0 <sürüm, örn. 1.1>"; exit 1; }
-KEY="${EXODUS_KEYDIR:-$HOME/.config/exodusos/signing}/update-key.pem"
+KEY="${EXODUS_KEY:-${EXODUS_KEYDIR:-$HOME/.config/exodusos/signing}/update-key.pem}"   # yedekle imzalamak: EXODUS_KEY=.../update-key-backup.pem
 NOTES="updates/$VER/notes.md"; MIG="updates/$VER/migrate.ps1"
 [[ -f $KEY ]] || { echo "İmza anahtarı yok: $KEY (tools/make-signing-key.sh)"; exit 1; }
 [[ -f $NOTES ]] || { echo "Sürüm notları yok: $NOTES"; exit 1; }

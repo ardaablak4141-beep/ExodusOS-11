@@ -21,13 +21,17 @@ function Ver($s) { try { [version]($(if ($s -notmatch '\.') { "$s.0" } else { $s
 function Notify { Start-ScheduledTask -TaskPath '\ExodusOS\' -TaskName 'UpdateNotify' -ErrorAction SilentlyContinue }
 
 function Test-Signature([byte[]]$Data, [byte[]]$Sig) {
+    # update-key.xml: bir ya da birkaç açık anahtar (ana + yedek); herhangi biriyle imza tutarsa geçerli
     $x = [xml](Get-Content (Join-Path $Tbx 'update-key.xml') -Raw)
-    $p = New-Object Security.Cryptography.RSAParameters
-    $p.Modulus  = [Convert]::FromBase64String($x.RSAKeyValue.Modulus)
-    $p.Exponent = [Convert]::FromBase64String($x.RSAKeyValue.Exponent)
-    $rsa = New-Object Security.Cryptography.RSACng; $rsa.ImportParameters($p)
-    try { return $rsa.VerifyData($Data, $Sig, [Security.Cryptography.HashAlgorithmName]::SHA256, [Security.Cryptography.RSASignaturePadding]::Pkcs1) }
-    finally { $rsa.Dispose() }
+    foreach ($k in $x.SelectNodes('//RSAKeyValue')) {
+        $p = New-Object Security.Cryptography.RSAParameters
+        $p.Modulus  = [Convert]::FromBase64String($k.Modulus)
+        $p.Exponent = [Convert]::FromBase64String($k.Exponent)
+        $rsa = New-Object Security.Cryptography.RSACng; $rsa.ImportParameters($p)
+        try { if ($rsa.VerifyData($Data, $Sig, [Security.Cryptography.HashAlgorithmName]::SHA256, [Security.Cryptography.RSASignaturePadding]::Pkcs1)) { return $true } }
+        finally { $rsa.Dispose() }
+    }
+    return $false
 }
 function Get-Sha256([string]$Path) { (Get-FileHash -Algorithm SHA256 -Path $Path).Hash.ToLower() }
 
@@ -166,8 +170,8 @@ function Invoke-Apply {
     Stop-Exodus
     try {
         # dosyaları yerleştir (silme yok: kurulumdaki yerel dosyalar kalır; gerekirse migrate.ps1 siler)
-        & robocopy.exe "$stage\Toolbox" $Tbx /E /IS /IT /R:2 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null
-        if ($LASTEXITCODE -ge 8) { throw "dosyalar kopyalanamadı (robocopy $LASTEXITCODE)" }
+        # içeriğe (SHA-256) göre: boyutu ve tarihi aynı ama içeriği farklı dosya da kopyalanır
+        Copy-Changed "$stage\Toolbox" $Tbx
         # yerel çağrı DLL'i yeniden derlenir (ayrı süreçte)
         $nd = Join-Path $Tbx 'Exodus.Native.dll'; Remove-Item $nd -Force -ErrorAction SilentlyContinue
         & powershell.exe -NoProfile -Command "Add-Type -TypeDefinition (Get-Content '$Tbx\native.cs' -Raw -Encoding UTF8) -OutputAssembly '$nd' -OutputType Library" | Out-Null
